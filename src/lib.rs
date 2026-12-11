@@ -376,7 +376,13 @@ mod test {
             target_addr = target_addr.resolve_dns().await?;
             match cmd {
                 Socks5Command::TCPConnect => {
-                    server::run_tcp_proxy(proto, &target_addr, 10, false).await?;
+                    server::run_tcp_proxy(
+                        proto,
+                        &target_addr,
+                        std::time::Duration::from_secs(10),
+                        false,
+                    )
+                    .await?;
                 }
                 Socks5Command::UDPAssociate => {
                     server::run_udp_proxy(proto, &target_addr, None, reply_ip, None).await?;
